@@ -32,20 +32,20 @@
     "@actions/core": "^3.0.1",
     "@actions/exec": "^3.0.0",
     "@actions/github": "^9.1.1",
-    "ignore": "^7.0.12"
+    "ignore": "^7.0.17"
   },
   "devDependencies": {
-    "@commitlint/cli": "^21.2.3",
-    "@types/node": "^24.19.1",
+    "@commitlint/cli": "^21.3.0",
+    "@types/node": "^24.19.4",
     "commitlint-config-non-conventional": "^1.0.1",
-    "eslint": "^10.11.0",
+    "eslint": "^10.16.0",
     "eslint-config-pegasus": "^6.0.2",
     "husky": "^9.1.7",
     "is-ci": "^4.1.0",
-    "lint-staged": "^17.6.0",
-    "prettier": "^3.9.9",
-    "tsdown": "^0.23.0",
-    "typescript": "^5.9.3",
-    "vitest": "^5.0.3"
+    "lint-staged": "^17.7.0",
+    "prettier": "^3.10.2",
+    "tsdown": "^0.23.9",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
   }
 }
