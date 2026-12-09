@@ -14,6 +14,17 @@ All notable changes to this project will be documented in this file.
 > - Internal
 > - Unreleased
 
+## v4.0.3 (2026-12-09)
+
+#### Bug Fixes
+
+- Pass changed files after `--` so filenames that look like flags are not parsed as ESLint options. Reported by [Willie Zhang](https://github.com/NotWeelee) ([18218ec](https://github.com/sibiraj-s/action-eslint/commit/18218ec))
+- Use `pnpm exec` instead of `pnpm dlx` to run the project's installed ESLint, as documented. ESLint must be installed in the project when using `package-manager: 'pnpm'` ([18218ec](https://github.com/sibiraj-s/action-eslint/commit/18218ec))
+
+#### Dependency Updates
+
+- Bump dependencies ([b9ebacb](https://github.com/sibiraj-s/action-eslint/commit/b9ebacb))
+
 ## v4.0.2 (2026-10-02)
 
 #### Bug Fixes
