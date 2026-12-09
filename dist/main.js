@@ -21440,7 +21440,7 @@ const getExecutionCommand = () => {
 	switch (packageManager) {
 		case "pnpm": return {
 			command: "pnpm",
-			args: ["dlx", "eslint"]
+			args: ["exec", "eslint"]
 		};
 		case "npm": return {
 			command: "npx",
@@ -21460,8 +21460,9 @@ const runEslint = async () => {
 	const eslintArgs = getEslintArgs();
 	await exec(command, [
 		...args,
-		...files,
-		...eslintArgs
+		...eslintArgs,
+		"--",
+		...files
 	].filter(Boolean), { cwd: inputs.workingDirectory });
 };
 // src/main.ts

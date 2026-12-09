@@ -11,7 +11,7 @@ const getExecutionCommand = (): { command: string; args: string[] } => {
 
   switch (packageManager) {
     case 'pnpm':
-      return { command: 'pnpm', args: ['dlx', 'eslint'] };
+      return { command: 'pnpm', args: ['exec', 'eslint'] };
     case 'npm':
       return { command: 'npx', args: ['eslint'] };
     default:
@@ -34,7 +34,8 @@ export const runEslint = async (): Promise<void> => {
   const { command, args } = getExecutionCommand();
   const eslintArgs = getEslintArgs();
 
-  const execArgs = [...args, ...files, ...eslintArgs].filter(Boolean);
+  // `--` ends option parsing, so a changed file named like a flag (e.g. `--format=x.js`) is linted as a file
+  const execArgs = [...args, ...eslintArgs, '--', ...files].filter(Boolean);
   const execOptions = { cwd: inputs.workingDirectory };
 
   await exec(command, execArgs, execOptions);
